@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gist HTML Preview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #24292f;
+      background: #fff;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+    .hide { display: none; }
+    h1 { font-size: 24px; margin: 16px 0 8px; }
+    p.lead { color: #57606a; margin-top: 0; }
+    form { margin: 16px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    input[type="text"] {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      padding: 6px 8px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      min-width: 220px;
+    }
+    input#file_name { min-width: 160px; }
+    button {
+      font-size: 14px;
+      padding: 6px 14px;
+      border: 1px solid rgba(31, 35, 40, 0.15);
+      border-radius: 6px;
+      background: #1f883d;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: #1a7f37; }
+    .error {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border: 1px solid rgba(207, 34, 46, 0.3);
+      border-radius: 6px;
+      background: #ffebe9;
+      color: #cf222e;
+    }
+    #frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .hint { font-size: 12px; color: #8b949e; }
+    .hint code { font-size: 12px; background: #f6f8fa; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div id="loading" class="container">
+    <p>Loading...</p>
+  </div>
+
+  <div id="main" class="container hide">
+    <h1>Gist HTML Preview</h1>
+    <p class="lead">If <em>File Name</em> is empty, it will preview <em>index.html</em> or <em>the first file</em> by default.</p>
+    <form id="form">
+      <label for="gist_id">https://devguyio-agentic.github.io/?</label>
+      <input type="text" id="gist_id" placeholder="Gist ID" autocomplete="off" spellcheck="false">
+      <label for="file_name">/</label>
+      <input type="text" id="file_name" placeholder="File Name (optional)" autocomplete="off" spellcheck="false">
+      <button type="submit">Submit</button>
+    </form>
+    <div id="alert-box"></div>
+    <p class="hint">
+      The gist is rendered in a sandboxed frame. Unauthenticated GitHub API: 60 requests per hour per IP.
+    </p>
+  </div>
+
+  <iframe id="frame" class="hide" sandbox="allow-scripts" title="Gist preview"></iframe>
+
+  <script src="./main.js"></script>
+</body>
+</html>
